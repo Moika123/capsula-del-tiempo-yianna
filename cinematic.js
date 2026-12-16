@@ -6,7 +6,7 @@ render = function () {
 };
 document.body.dataset.chapter = String(current);
 
-const transitionDuration = 12000;
+const transitionDuration = 6000;
 const atmosphere = document.querySelector('.atmosphere');
 const bloom = document.createElement('div');
 bloom.className = 'transition-bloom';
@@ -44,6 +44,7 @@ async function cinematicMove(direction) {
   const bloomAnimation = bloom.animate([
     { opacity: 0 }, { offset: .48, opacity: .65 }, { offset: .55, opacity: .65 }, { opacity: 0 }
   ], timing);
+  bloom.classList.add('sweeping');
   const barAnimation = indicator.firstElementChild.animate([
     { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }
   ], timing);
@@ -53,6 +54,7 @@ async function cinematicMove(direction) {
   move(direction);
   await Promise.allSettled(animations.map(animation => animation.finished));
   animations.forEach(animation => animation.cancel());
+  bloom.classList.remove('sweeping');
   indicator.classList.remove('visible');
   transitioning = false;
 }
