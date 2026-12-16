@@ -3,7 +3,7 @@ const chapters = [
   { label: 'Una cápsula del tiempo', title: 'Hola, Yianna', text: 'Exploremos el pasado y miremos qué ha pasado. Esta pequeña cápsula guarda un pedacito de nuestra historia.', photo: null },
   { label: 'El comienzo', title: 'Donde todo empezó', text: 'Aquí comienza el viaje por esos momentos que merecen quedarse con nosotros.', photo: null },
   { label: 'Los recuerdos', title: 'Momentos que quedan', text: 'Las risas, las conversaciones y los días compartidos siempre tendrán un lugar aquí.', photo: null },
-  { label: 'Publicación · 26 de septiembre de 2026', title: 'Votaciones del rey y de la reina', text: 'Yianna, aunque esta vez la corona fue para otra persona, para mí siempre serás una reina. Este momento también merece quedar en nuestra cápsula.', photo: null },
+  { label: 'Publicación · 26 de septiembre de 2026', title: 'Votaciones del rey y de la reina', text: 'Yianna, para sexto grado siempre serás una reina. Este momento también merece quedar en nuestra cápsula.', photo: null },
   { label: 'Un nuevo camino', title: ' rumbo a El Salvador'.trim(), text: 'Ahora empieza una nueva etapa. Que el viaje te traiga experiencias bonitas y motivos para sonreír.', photo: null },
   { label: 'Una despedida', title: 'Hasta siempre, Yianna', text: 'Gracias por formar parte de esta historia. Lleva contigo estos recuerdos y todo nuestro cariño.', photo: null }
 ];
