@@ -6,7 +6,7 @@ render = function () {
 };
 document.body.dataset.chapter = String(current);
 
-const transitionDuration = 6000;
+const transitionDuration = 4000;
 const atmosphere = document.querySelector('.atmosphere');
 const bloom = document.createElement('div');
 bloom.className = 'transition-bloom';
@@ -24,15 +24,17 @@ async function cinematicMove(direction) {
   if (transitioning || (direction < 0 && current === 0)) return;
   transitioning = true;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const blur = reduced ? 8 : 85;
-  const scale = reduced ? 1 : 1.14;
+  const blur = reduced ? 8 : 95;
+  const scale = reduced ? 1 : 1.1;
   const timing = { duration: transitionDuration, easing: 'linear', fill: 'both' };
   const backgroundAnimation = atmosphere.animate([
     { offset: 0, filter: 'blur(0px) brightness(1)', transform: 'scale(1)' },
-    { offset: .2, filter: `blur(${blur * .2}px) brightness(1.08)`, transform: `scale(${1 + (scale - 1) * .2})` },
-    { offset: .48, filter: `blur(${blur}px) brightness(1.4)`, transform: `scale(${scale})` },
-    { offset: .55, filter: `blur(${blur}px) brightness(1.4)`, transform: `scale(${scale})` },
-    { offset: .82, filter: `blur(${blur * .22}px) brightness(1.08)`, transform: `scale(${1 + (scale - 1) * .22})` },
+    { offset: .16, filter: `blur(${blur * .08}px) brightness(1.03)`, transform: `scale(${1 + (scale - 1) * .08})` },
+    { offset: .32, filter: `blur(${blur * .48}px) brightness(1.13)`, transform: `scale(${1 + (scale - 1) * .55})` },
+    { offset: .48, filter: `blur(${blur}px) brightness(1.24)`, transform: `scale(${scale})` },
+    { offset: .54, filter: `blur(${blur}px) brightness(1.24)`, transform: `scale(${scale})` },
+    { offset: .69, filter: `blur(${blur * .43}px) brightness(1.1)`, transform: `scale(${1 + (scale - 1) * .5})` },
+    { offset: .86, filter: `blur(${blur * .08}px) brightness(1.02)`, transform: `scale(${1 + (scale - 1) * .1})` },
     { offset: 1, filter: 'blur(0px) brightness(1)', transform: 'scale(1)' }
   ], timing);
   const textAnimation = scene.animate([
@@ -42,7 +44,7 @@ async function cinematicMove(direction) {
     { offset: 1, opacity: 1, filter: 'blur(0px)' }
   ], timing);
   const bloomAnimation = bloom.animate([
-    { opacity: 0 }, { offset: .48, opacity: .65 }, { offset: .55, opacity: .65 }, { opacity: 0 }
+    { opacity: 0 }, { offset: .32, opacity: .32 }, { offset: .48, opacity: .52 }, { offset: .55, opacity: .52 }, { offset: .75, opacity: .2 }, { opacity: 0 }
   ], timing);
   bloom.classList.add('sweeping');
   const barAnimation = indicator.firstElementChild.animate([
