@@ -5,12 +5,28 @@ render = function () {
   document.body.dataset.chapter = String(current);
 };
 document.body.dataset.chapter = String(current);
+let fallbackBusy = false;
 function cinematicMove(direction) {
   if (direction < 0 && current === 0) return;
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    move(direction);
+  } else if (document.startViewTransition) {
     if (document.activeViewTransition) return;
     document.startViewTransition(() => move(direction));
-  } else move(direction);
+  } else {
+    if (fallbackBusy) return;
+    fallbackBusy = true;
+    document.body.classList.add('soft-out');
+    setTimeout(() => {
+      move(direction);
+      document.body.classList.remove('soft-out');
+      document.body.classList.add('soft-in');
+      setTimeout(() => {
+        document.body.classList.remove('soft-in');
+        fallbackBusy = false;
+      }, 2500);
+    }, 2500);
+  }
 }
 for (const [button, direction] of [[back, -1], [next, 1]]) {
   button.addEventListener('click', event => {
