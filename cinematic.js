@@ -24,8 +24,8 @@ function cinematicMove(direction) {
       setTimeout(() => {
         document.body.classList.remove('soft-in');
         fallbackBusy = false;
-      }, 2500);
-    }, 2500);
+      }, 4500);
+    }, 4500);
   }
 }
 for (const [button, direction] of [[back, -1], [next, 1]]) {
