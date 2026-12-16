@@ -1,0 +1,29 @@
+:root{background:#0b0b0d;color:#fff;color-scheme:dark}
+.atmosphere{background:#111;isolation:isolate}
+.atmosphere:before,.atmosphere:after{content:"";position:absolute;inset:0;pointer-events:none}
+.atmosphere:before{inset:-30px;background:url('assets/yianna.jpg') center 30% / cover;filter:blur(30px) grayscale(85%) brightness(.55);transform:scale(1.06)}
+.atmosphere .orb{position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto;filter:grayscale(75%) brightness(.86);background:url('assets/yianna.jpg') center 28% / auto 100% no-repeat;animation:none;transform:none}
+.atmosphere:after{background:linear-gradient(180deg,#08080b16 0%,transparent 33%,#08080b30 48%,#08080bbd 76%,#08080bf5 100%);transition:background 1s}
+.atmosphere .aurora,.atmosphere .grain{display:none}
+body[data-chapter="1"] .orb{filter:grayscale(100%) brightness(.82)}
+body[data-chapter="2"] .orb{filter:grayscale(55%) brightness(.78)}
+body[data-chapter="3"] .orb{filter:grayscale(85%) brightness(.8)}
+body[data-chapter="4"] .orb{filter:grayscale(100%) brightness(.7)}
+.scene{align-items:flex-end;min-height:100svh;padding:8vh 7vw max(145px,19vh);text-align:center}
+.composition{display:block;width:min(760px,100%);animation:cinema-in .85s cubic-bezier(.2,.65,.25,1) both}
+.composition .frame{display:none}
+.eyebrow{color:#ddd;letter-spacing:.3em;font-size:.7rem;margin:0 0 14px;font-weight:500}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,7vw,6rem);color:#fff;line-height:1.04;letter-spacing:-.055em;margin:0 0 15px;text-shadow:0 2px 25px #0007}
+.description{max-width:610px;margin:0 auto;color:#e1e1e5;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.65;text-shadow:0 2px 12px #0009}
+.navigation{left:50%;right:auto;transform:translateX(-50%);width:min(470px,90%);bottom:max(30px,env(safe-area-inset-bottom));gap:14px}
+button,#next{border:1px solid #ffffff45;background:#17171b75;color:#fff;backdrop-filter:blur(20px);padding:11px 19px;font-size:.9rem;white-space:nowrap}
+button:hover:not(:disabled){background:#ffffff29;transform:translateY(-2px)}
+button:disabled{opacity:.32}
+.progress i{background:#ffffff48}.progress i.active{background:#fff;width:20px}
+@keyframes cinema-in{from{opacity:0;filter:blur(15px);transform:translateY(10px) scale(.98)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+::view-transition-old(root){animation:fade-away .42s ease both}
+::view-transition-new(root){animation:fade-in .75s ease both}
+@keyframes fade-away{to{opacity:0;filter:blur(18px);transform:scale(1.025)}}
+@keyframes fade-in{from{opacity:0;filter:blur(18px);transform:scale(1.025)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+@media(max-width:700px){.atmosphere .orb{background-size:cover;background-position:center 20%}.scene{padding:6vh 6vw 130px}.eyebrow{margin-bottom:10px}h1{font-size:clamp(2.7rem,11vw,4rem)}.navigation{bottom:max(22px,env(safe-area-inset-bottom))}button,#next{padding:10px 13px}.description{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
