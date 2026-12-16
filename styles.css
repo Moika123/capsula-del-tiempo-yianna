@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#171827;color:#f7eee8}
+body{margin:0;min-height:100svh;overflow-x:hidden}
+.atmosphere{position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 77% 30%,#805467 0%,transparent 35%),radial-gradient(ellipse at 25% 82%,#523e66 0%,transparent 43%),linear-gradient(135deg,#141827 10%,#292238 56%,#181927 100%);transition:background 1s}
+.aurora{position:absolute;inset:-35%;background:conic-gradient(from 20deg at 65% 55%,transparent 0deg,#b77e7850 55deg,transparent 110deg,#795b9838 190deg,transparent 250deg);filter:blur(65px);animation:drift 22s ease-in-out infinite alternate}
+.orb{position:absolute;width:48vw;aspect-ratio:1;right:3%;top:9%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efc3a959,#ba81964d 35%,#6b587b25 65%,transparent 73%);filter:blur(12px);animation:float 9s ease-in-out infinite alternate}
+.grain{position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.7' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:8vh 7vw 120px}
+.composition{width:min(1120px,100%);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(30px,6vw,100px);animation:enter .75s ease both}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e4b7a6;margin:0 0 22px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em;line-height:1.03;font-size:clamp(3.4rem,7.2vw,7rem);margin:0 0 24px;text-wrap:balance}
+.description{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.7;color:#e3d5d5;max-width:480px;margin:0}
+.frame{position:relative;aspect-ratio:4/5;width:100%;max-height:62vh;justify-self:center;border:1px solid #f4c9ba50;border-radius:48% 48% 12px 12px;overflow:hidden;background:radial-gradient(ellipse at 50% 31%,#f1bd9e88,transparent 27%),linear-gradient(165deg,#765774,#382e4c 62%,#25243c);box-shadow:0 25px 90px #0a081d55,inset 0 0 40px #f1a98a22;animation:float 8s ease-in-out infinite alternate}
+.frame:before,.frame:after{content:"";position:absolute;left:-25%;width:150%;height:48%;border-radius:50% 50% 0 0;transform:rotate(-12deg);background:linear-gradient(#745474,#39324f);bottom:-14%;box-shadow:0 -1px 0 #e2a69940}
+.frame:after{bottom:-25%;transform:rotate(13deg);background:linear-gradient(#443650,#242239)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.frame img~.placeholder{display:none}
+.placeholder{position:absolute;z-index:1;bottom:12%;left:0;right:0;text-align:center;color:#f4dbd2;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.navigation{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:7%;right:7%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+button{font:inherit;font-size:.95rem;color:#faeee9;border:1px solid #e4c5bc55;background:#332a3b88;backdrop-filter:blur(18px);border-radius:100px;padding:12px 21px;cursor:pointer;transition:background .2s,transform .2s}
+button:hover:not(:disabled){background:#79576b;transform:translateY(-2px)}
+button:focus-visible{outline:2px solid #ffd5bb;outline-offset:4px}
+button:disabled{opacity:.35;cursor:default}
+#next{background:#e6b7a5;color:#2b2030;border-color:transparent}
+.progress{display:flex;gap:8px;align-items:center}
+.progress i{display:block;width:7px;height:7px;border-radius:20px;background:#e5c6bd55;transition:width .4s,background .4s}
+.progress i.active{width:24px;background:#e9b6a1}
+@keyframes enter{from{opacity:0;transform:translateY(16px);filter:blur(9px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes drift{to{transform:rotate(24deg) scale(1.12)}}
+@keyframes float{to{transform:translateY(-10px)}}
+@media(max-width:700px){.scene{padding:30px 7vw 100px}.composition{grid-template-columns:1fr;gap:23px}.frame{width:min(54vw,245px);aspect-ratio:4/4.3;grid-row:1;max-height:31svh}.eyebrow{margin-bottom:12px}h1{font-size:clamp(2.8rem,11vw,4.5rem);margin-bottom:12px}.description{line-height:1.5}.navigation{left:5%;right:5%}button{padding:11px 14px}.progress{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
