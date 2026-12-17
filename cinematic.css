@@ -45,3 +45,7 @@ body[data-chapter="5"] .orb{filter:grayscale(65%) brightness(.76)}
 .description{text-wrap:pretty}
 @media(max-width:380px){.progress{display:none}.navigation{width:88%}}
 @media(max-height:570px){.scene{padding:28px 6vw 90px}h1,body[data-chapter="3"] h1{font-size:2rem}.description{line-height:1.4}.navigation{bottom:12px;background:#09090bd9;border-radius:40px}}
+/* Preserve the original photo colors in every chapter. */
+.atmosphere:before{filter:blur(30px)}
+body .atmosphere .orb{filter:none}
+.atmosphere:after{background:linear-gradient(180deg,transparent 40%,#08080b12 55%,#08080b85 80%,#08080be8 100%)}
