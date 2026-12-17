@@ -4,6 +4,7 @@ const chapters = [
   { label: 'El comienzo', title: 'Donde todo empezó', text: 'Aquí comienza el viaje por esos momentos que merecen quedarse con nosotros.', photo: null },
   { label: 'Los recuerdos', title: 'Momentos que quedan', text: 'Las risas, las conversaciones y los días compartidos siempre tendrán un lugar aquí.', photo: null },
   { label: 'Publicación · 26 de septiembre de 2026', title: 'Votaciones del rey y de la reina', text: 'Yianna, para sexto grado siempre serás una reina. Este momento también merece quedar en nuestra cápsula.', photo: null },
+  { label: 'Recuerdos del aula', title: 'Un momento en clase', text: 'Entre presentaciones, risas y días compartidos, sexto grado guarda este recuerdo de Yianna.', photo: 'assets/aula.jpg' },
   { label: 'Un nuevo camino', title: 'Rumbo a El Salvador', text: 'Ahora empieza una nueva etapa. Que el viaje te traiga experiencias bonitas y motivos para sonreír.', photo: null },
   { label: 'Una despedida', title: 'Hasta siempre, Yianna', text: 'Gracias por formar parte de esta historia. Lleva contigo estos recuerdos y todo nuestro cariño.', photo: null }
 ];
