@@ -22,7 +22,11 @@ let transitioning = false;
 
 async function cinematicMove(direction) {
   if (transitioning || (direction < 0 && current === 0)) return;
+  if (!atmosphere.animate || !window.matchMedia || !Promise.allSettled ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return move(direction);
   transitioning = true;
+  let changed = false;
+  try {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const blur = reduced ? 8 : 95;
   const scale = reduced ? 1 : 1.1;
@@ -54,11 +58,16 @@ async function cinematicMove(direction) {
   const animations = [backgroundAnimation, textAnimation, bloomAnimation, barAnimation];
   await new Promise(resolve => setTimeout(resolve, transitionDuration / 2));
   move(direction);
+  changed = true;
   await Promise.allSettled(animations.map(animation => animation.finished));
   animations.forEach(animation => animation.cancel());
+  } catch (error) {
+    if (!changed) move(direction);
+  } finally {
   bloom.classList.remove('sweeping');
   indicator.classList.remove('visible');
   transitioning = false;
+  }
 }
 for (const [button, direction] of [[back, -1], [next, 1]]) {
   button.addEventListener('click', event => {

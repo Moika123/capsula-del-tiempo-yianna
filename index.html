@@ -3,16 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171827">
+  <meta name="theme-color" content="#0b0b0d">
   <title>Cápsula del tiempo · Yianna</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="cinematic.css?v=4s-1">
-  <script src="app.js" defer></script>
-  <script src="cinematic.js?v=4s-1" defer></script>
-</head>
+  <link rel="stylesheet" href="cinematic.css?v=access2">
+  <script src="app.js?v=access2" defer></script>
+  <script src="cinematic.js?v=access2" defer></script>
+<style>
+body{background-color:transparent;color:white}html{background:#0b0b0d}
+html:not(.ready) .navigation{display:none}
+html:not(.ready) #scene{display:block;background:#09090bd9;padding:8vh 7vw}
+html:not(.ready) section{margin:0 auto 5rem;max-width:42rem}
+html:not(.ready) h1{font-size:clamp(2rem,6vw,3rem)}
+</style></head>
 <body>
   <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="orb"></div><div class="grain"></div></div>
-  <main id="scene" class="scene" aria-live="polite"></main>
+  <main id="scene" class="scene" aria-live="polite"><section><p class="eyebrow">Una cápsula del tiempo</p><h1>Hola, Yianna</h1><p class="description">Exploremos el pasado y miremos qué ha pasado. Esta pequeña cápsula guarda un pedacito de nuestra historia.</p></section>
+<section><p class="eyebrow">El comienzo</p><h1>Donde todo empezó</h1><p class="description">Aquí comienza el viaje por esos momentos que merecen quedarse con nosotros.</p></section>
+<section><p class="eyebrow">Los recuerdos</p><h1>Momentos que quedan</h1><p class="description">Las risas, las conversaciones y los días compartidos siempre tendrán un lugar aquí.</p></section>
+<section><p class="eyebrow">Publicación · 26 de septiembre de 2026</p><h1>Votaciones del rey y de la reina</h1><p class="description">Yianna, para sexto grado siempre serás una reina. Este momento también merece quedar en nuestra cápsula.</p></section>
+<section><p class="eyebrow">Un nuevo camino</p><h1>Rumbo a El Salvador</h1><p class="description">Ahora empieza una nueva etapa. Que el viaje te traiga experiencias bonitas y motivos para sonreír.</p></section>
+<section><p class="eyebrow">Una despedida</p><h1>Hasta siempre, Yianna</h1><p class="description">Gracias por formar parte de esta historia. Lleva contigo estos recuerdos y todo nuestro cariño.</p></section></main>
   <nav class="navigation" aria-label="Navegación de la cápsula">
     <button id="back" type="button"><span aria-hidden="true">←</span> Atrás</button>
     <div class="progress" id="progress" aria-label="Progreso"></div>
